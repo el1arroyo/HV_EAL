@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EliArroyo | Oficina Espacial 3D — Comunidad de Aprendizaje</title>
+  <meta name="description" content="Portafolio interactivo horizontal en 3D: oficina futurista en el espacio de EliArroyo, desarrollador y mentor de comunidad educativa." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D Canvas -->
+  <canvas id="space-canvas" aria-label="Oficina Espacial 3D Interactiva de EliArroyo"></canvas>
+
+  <!-- Loading Overlay -->
+  <div id="loader" class="loader-overlay">
+    <div class="loader-ring"></div>
+    <p class="loader-title">INICIALIZANDO ESTACIÓN ORBITAL</p>
+    <p class="loader-sub">Cargando módulos 3D, hologramas y telemetría...</p>
+  </div>
+
+  <!-- Minimalist Top HUD -->
+  <header class="hud-top">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <div>
+        <span class="brand-name">ELIARROYO</span>
+        <span class="brand-tag">ORBITAL LEARNING LAB</span>
+      </div>
+    </div>
+
+    <nav class="zone-nav" aria-label="Secciones de la estación 3D">
+      <button class="zone-btn active" data-zone="desk">
+        <span class="zone-idx">01</span> Escritorio
+      </button>
+      <button class="zone-btn" data-zone="trophies">
+        <span class="zone-idx">02</span> Trofeos
+      </button>
+      <button class="zone-btn" data-zone="skills">
+        <span class="zone-idx">03</span> Habilidades
+      </button>
+      <button class="zone-btn" data-zone="studies">
+        <span class="zone-idx">04</span> Estudios
+      </button>
+    </nav>
+
+    <div class="hud-actions">
+      <button id="audio-toggle" class="icon-btn" title="Activar/Desactivar audio espacial" aria-label="Audio espacial">
+        <span id="audio-icon">🔇</span>
+      </button>
+      <button id="reset-cam" class="icon-btn" title="Centrar vista" aria-label="Centrar vista">
+        ⟲
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating 3D Hover Tooltip -->
+  <div id="hover-tooltip" class="hover-tooltip hidden">
+    <span id="tooltip-tag" class="tooltip-tag"></span>
+    <span id="tooltip-title" class="tooltip-title"></span>
+    <span class="tooltip-hint">Clic para inspeccionar en 3D</span>
+  </div>
+
+  <!-- Inspector Drawer (opens when clicking any 3D object) -->
+  <aside id="inspector" class="inspector hidden" aria-live="polite">
+    <button id="inspector-close" class="inspector-close" aria-label="Cerrar panel">✕</button>
+    <div class="inspector-badge" id="inspector-badge">ZONA 01</div>
+    <h2 id="inspector-title" class="inspector-title">Título</h2>
+    <p id="inspector-subtitle" class="inspector-subtitle">Subtítulo</p>
+    <div id="inspector-body" class="inspector-body"></div>
+    <div id="inspector-tags" class="inspector-tags"></div>
+  </aside>
+
+  <!-- Bottom Horizontal Navigation Bar -->
+  <footer class="hud-bottom">
+    <button id="nav-prev" class="nav-arrow" aria-label="Zona anterior">←</button>
+    <div class="track-container">
+      <div class="track-labels">
+        <span id="current-zone-label">01 // ESTACIÓN DE CÓDIGO</span>
+        <span class="controls-hint">Rueda / Arrastra horizontalmente • Clic en cualquier objeto 3D</span>
+      </div>
+      <div class="track-bar" id="track-bar">
+        <div class="track-fill" id="track-fill"></div>
+        <div class="track-thumb" id="track-thumb"></div>
+      </div>
+    </div>
+    <button id="nav-next" class="nav-arrow" aria-label="Siguiente zona">→</button>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
